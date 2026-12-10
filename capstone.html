@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone | Low-Cost Audio Analyzer</title>
+<meta name="claude:search" content="Capstone Project page of a simple engineering student ePortfolio. One continuous case study of a low-cost audio analyzer with the team's original report figures: a photo of the benchmark analyzer, two architecture block diagrams, risk matrices and a Gantt chart, in a light, minimal academic layout.">
+<meta name="description" content="ENGR 499 Capstone: a low-cost audio analyzer for ESS Technology, by team ISSC-I32 at UBC Okanagan.">
+<!-- Asks search engines not to index this site. It does not password-protect anything. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="name" href="index.html">Deepak Bedi</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">About Me</a></li><li><a href="capstone.html" aria-current="page">Capstone Project</a></li><li><a href="reflection.html">Reflection</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+<div class="narrow" style="max-width:760px">
+  <h1>Low-Cost Audio Analyzer</h1>
+  <p class="sub">ENGR 499 Capstone Project — ESS Technology</p>
+  <p class="meta">Team ISSC-I32 (six students) · UBC Okanagan · October 2026 – April 2027<br>Status as of December 2026: conceptual design complete, detailed design in progress. Nothing has been built or measured yet.</p>
+
+  <h2>Project overview</h2>
+  <p>An audio analyzer is a test instrument for audio electronics. It sends a precise, known signal into a device, records what comes back out, and compares the two. From that comparison it measures things like signal level, frequency response, noise and distortion.</p>
+  <p>ESS Technology designs audio converter chips, which turn digital audio into analog signals and back. Its engineers use analyzers like the one below to check that those chips meet their specifications. Our team is designing a lower-cost analyzer that ESS can use for routine testing.</p>
+</div>
+  <figure>
+    <a class="img-link" href="assets/images/Figure_1_APx555B.jpg" style="max-width:2880px" title="Open full-resolution image"><img src="assets/images/Figure_1_APx555B.jpg" alt="Front panel of an Audio Precision APx555 B Series audio analyzer on a lab bench, showing analog outputs, analog inputs, digital I/O and digital serial I/O modules." width="2880" height="2160"></a>
+    <figcaption><b>Figure 1. Audio Precision APx555B analyzer.</b> This is the benchmark instrument ESS uses today. Its front panel shows the functions our design has to cover in simpler form: analog outputs that generate test signals, analog inputs that capture the response, and digital audio inputs and outputs. <span class="full-note">Click the image to open it at full resolution.</span></figcaption>
+  </figure>
+
+<div class="narrow" style="max-width:760px">
+  <h2>The engineering problem</h2>
+  <p>Each APx555B costs about $73,453 CAD. ESS's Kelowna office has around five of them, and engineers often have to wait for one. Many everyday tests, like checking the amplitude of a sine wave or looking at a frequency spectrum, don't need that much precision.</p>
+  <p>Cheaper analyzers exist, but the mid-range models were over budget, and those under $1,000 are too noisy for modern high-end converters. ESS can supply its own converter chips to the project, and those chips are what make low-noise measurement possible. The plan is to build an instrument around them for routine work, so the APx555B units stay available for the measurements that need them.</p>
+
+  <h2>Design objectives</h2>
+  <p>With ESS, we settled on a basic scope: fixed input gain, working analog and digital signal paths, an enclosure, and USB audio. Automatic input ranging is a stretch goal. The main specifications below are design targets, not results.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">Specification</th><th scope="col">Value</th><th scope="col">Type</th></tr></thead>
+      <tbody>
+        <tr><td>Reproduction cost</td><td>Under $3,000 CAD</td><td>Target</td></tr>
+        <tr><td>Analog input and output</td><td>Stereo, balanced and unbalanced</td><td>Requirement</td></tr>
+        <tr><td>Maximum signal level</td><td>Up to 10 V RMS (load conditions to be confirmed)</td><td>Target</td></tr>
+        <tr><td>Measurement range</td><td class="nw">20 Hz – 20 kHz</td><td>Requirement</td></tr>
+        <tr><td>Sample rates</td><td>44.1, 48, 96 and 192 kHz</td><td>Requirement</td></tr>
+        <tr><td>Resolution</td><td>At least 24-bit</td><td>Requirement</td></tr>
+        <tr><td>Computer connection</td><td>USB Audio Class 2; Windows ASIO support to be verified</td><td>Requirement</td></tr>
+        <tr><td>Digital audio</td><td>External PCM/I²S input and output</td><td>Requirement</td></tr>
+      </tbody>
+      <caption>Table 1. Main design targets from the December 2026 design brief. None have been measured yet.</caption>
+    </table>
+  </div>
+  <p>A 192 kHz sample rate is how often the signal is digitized. It doesn't mean the analyzer measures up to 192 kHz: the analog circuitry is planned for roughly 15 Hz to 30 kHz, which covers the audible band with some headroom. The client's original requirement was also more than 130 dB of ADC dynamic range. The final system-level limits for dynamic range and distortion (THD+N) are still being agreed with ESS.</p>
+
+  <h2>Design evolution</h2>
+  <h3>Iteration 1: separate ADC and DAC</h3>
+  <p>Our first concept used two ESS converters: the ES9039Q2M DAC to generate test signals and the ES9823PRO ADC to record the response. A USB audio interface (an XMOS, ComTrue or similar chip) connected both converters to the computer. An output stage of op-amps and filters drove the device under test, and an input stage with protection, attenuation and op-amps brought the response back to the ADC.</p>
+  <p>Choosing each converter separately let us pick the best published performance for each job.</p>
+</div>
+  <figure>
+    <a class="img-link" href="assets/images/Figure_2_Original_ADC_DAC_Architecture.png" style="max-width:3750px" title="Open full-resolution image"><img src="assets/images/Figure_2_Original_ADC_DAC_Architecture.png" alt="Iteration 1 block diagram. Power supply, host computer and clock source feed a USB audio interface (XMOS, ComTrue or other), which connects over I2C/SPI control and audio links to an ESS ES9039Q2M DAC. The DAC drives an output stage of op-amps and filters, then the device under test, then an input stage with protection, attenuation and op-amps, then an ESS ES9823PRO ADC. The power supply and clock source run separate lines to each converter, and a second I2C/SPI control link runs to the ADC." width="3750" height="652"></a>
+    <figcaption><b>Figure 2. Iteration 1: independent ADC and DAC architecture.</b> The signal runs left to right: computer, USB interface, ES9039Q2M DAC, output stage, device under test, input stage and ES9823PRO ADC. Notice how many lines lead to the two converters. Each one needs its own power, clock and I²C/SPI control connection, and that wiring is what made this version hard to lay out and verify. From the ISSC-I32 Revised Design Brief, Figure 2. <span class="full-note">Click the image to open it at full resolution.</span></figcaption>
+  </figure>
+
+<div class="narrow" style="max-width:760px">
+  <h3>What changed, and why</h3>
+  <p>All of those separate power, clock and control connections become extra board area, mixed-signal layout work and debugging. With a seven-month schedule, that added up to real risk of not finishing a working instrument.</p>
+  <p>At client meetings on October 30 and November 5, ESS suggested the ES9292PRO, a CODEC with the ADC and DAC in one package, and advised us to get a working baseline instrument before adding extra features. That led to several decisions at once:</p>
+  <ul class="plain">
+    <li><b>One integrated converter instead of two.</b> This means less power, clock and control wiring. In exchange, the ES9292PRO's ADC is specified at 128 dB, about 2 dB below the original target. ESS considered that acceptable for a fixed-gain baseline.</li>
+    <li><b>Fixed gain instead of automatic ranging.</b> There are no relays or switching firmware, but the analyzer is less flexible across very different signal levels.</li>
+    <li><b>An external bench power supply instead of a built-in one.</b> This lets us focus on the measurement circuitry first, with on-board regulation to keep the supply rails clean.</li>
+    <li><b>Firmware and PCB work in parallel.</b> The USB and chip-control code no longer has to wait for a finished board.</li>
+  </ul>
+  <p>The dynamic-range trade-off is still our highest-rated risk (Figure 4). If the finished analyzer falls short, we'll report the measured numbers as they are.</p>
+
+  <h3>Iteration 2: integrated CODEC</h3>
+  <p>The revised design is built around the ES9292PRO. ESS specifies its dynamic range at 128 dB for the ADC and 130 dB for the DAC. Those are the manufacturer's figures for the chip on its own. The complete analyzer will add noise of its own, and we haven't measured it yet.</p>
+  <p>Combining the converters doesn't remove the analog work. The analyzer still needs an input stage for protection, attenuation and filtering, and an output stage with drivers, filters and routing. It also still needs clocking, regulated power and external PCM/I²S digital access. For the USB connection, we're looking at using one STM32 microcontroller for both USB audio and chip control, with a dedicated USB bridge chip as a fallback.</p>
+</div>
+  <figure>
+    <a class="img-link" href="assets/images/Figure_3_Original_CODEC_Architecture.png" style="max-width:7144px" title="Open full-resolution image"><img src="assets/images/Figure_3_Original_CODEC_Architecture.png" alt="Iteration 2 block diagram. Clocking, host computer and a regulation and decoupling stage fed by a benchtop supply connect to a USB audio controller (STM32 candidate). The controller connects to the ESS ES9292PRO integrated ADC and DAC over audio links and I2C control, and to external digital I/O over PCM/I2S. The ES9292PRO drives an analog output stage (driver, filter and routing) to the device under test, whose response returns through an analog input stage (protection, attenuation and filter) to the ES9292PRO." width="7144" height="2080"></a>
+    <figcaption><b>Figure 3. Iteration 2: integrated ES9292PRO CODEC architecture (selected direction).</b> Compared with Figure 2, one CODEC replaces the two converters, so there's a single I²C control link and fewer power and clock connections. The analog input and output stages, clocking, regulated benchtop power and external PCM/I²S access are all still required. The STM32 controller is a candidate that's still under investigation. From the ISSC-I32 Revised Design Brief, Figure 3. <span class="full-note">Click the image to open it at full resolution.</span></figcaption>
+  </figure>
+
+<div class="narrow" style="max-width:760px">
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Iteration 1</th><th scope="col">Iteration 2</th></tr></thead>
+      <tbody>
+        <tr><td>Converters</td><td>ES9823PRO ADC + ES9039Q2M DAC</td><td>ES9292PRO CODEC</td></tr>
+        <tr><td>Power and clocking</td><td>Separate for each converter</td><td>Shared, simpler</td></tr>
+        <tr><td>PCB and integration effort</td><td>Higher</td><td>Lower</td></tr>
+        <tr><td>Converter performance</td><td>Free to pick the best part for each job</td><td>ADC specified about 2 dB below the original target</td></tr>
+        <tr><td>Schedule risk</td><td>Higher</td><td>More manageable</td></tr>
+      </tbody>
+      <caption>Table 2. Summary of the two architectures. The Iteration 2 benefits are what we expect. They haven't been tested.</caption>
+    </table>
+  </div>
+
+  <figure>
+    <div class="pair">
+      <a class="img-link" href="assets/images/Figure_IV_Pre_Mitigation_Risk_Matrix.png" title="Open full-resolution image"><img src="assets/images/Figure_IV_Pre_Mitigation_Risk_Matrix.png" alt="Pre-mitigation 3 by 3 risk matrix of likelihood against severity. R1 and R2 score 9, R3 and R4 score 6 with likelihood 3, and R5 scores 6 with likelihood 2." width="762" height="722"></a>
+      <a class="img-link" href="assets/images/Figure_V_Post_Mitigation_Risk_Matrix.png" title="Open full-resolution image"><img src="assets/images/Figure_V_Post_Mitigation_Risk_Matrix.png" alt="Post-mitigation 3 by 3 risk matrix. R1 scores 6, R2 and R4 score 4, and R3 and R5 score 2." width="695" height="657"></a>
+    </div>
+    <figcaption><b>Figure 4. Project risks before (left) and after (right) mitigation.</b> Score = likelihood × severity. The risks are: R1, dynamic-range target not met; R2, PCB error requiring a reprint; R3, component lead times; R4, uneven workload; R5, electrical shock or ESD damage. Design reviews with ESS, ordering parts early, sub-teams and ESD-safe bench practice lower most scores. R1 stays in the red zone, which is why dynamic range gets the most testing attention. From the ISSC-I32 Revised Design Brief, Figures IV and V.</figcaption>
+  </figure>
+
+  <p>Testing is planned in stages. First, at bring-up, we'll check power-rail noise and clocks. Next come USB connection and full-duplex loopback tests, then calibration and level sweeps. Last, we'll measure dynamic range, THD+N and frequency response using AES17 methods and compare the results against ESS's existing equipment.</p>
+
+  <h2>My contributions</h2>
+  <p>The architecture work and component research on this page were done by the whole team. Instead of one team leader, our team contract rotates lead roles for each deliverable. My individual contributions so far:</p>
+  <ul class="plain">
+    <li>I was Deliverable Lead for our Term 1 conceptual design presentation in November. I divided up the tasks, combined everyone's sections, reviewed the final version and handled the submission.</li>
+    <li>At the October 30 client meeting, I presented an initial PCB layout outline. ESS's engineer said it was a good starting point and offered further feedback.</li>
+    <li>Since Milestone 2, I've been on the design sub-team, working on hardware design while the firmware sub-team develops the USB and converter-control code.</li>
+  </ul>
+  <p>I'm also assigned to lead the Term 2 presentation in 2027.</p>
+
+  <h2>Current progress and next steps</h2>
+  <p><b>Completed:</b> the problem definition, requirements, both conceptual architectures and the selection of the ES9292PRO and a benchtop-powered baseline, all agreed with ESS, plus the Term 1 presentation.</p>
+  <p><b>In progress:</b> choosing the USB controller and analog front-end parts, working out the clocking, drawing the KiCad schematics, building the bill of materials and starting firmware.</p>
+  <p><b>Planned for 2027:</b> four-layer PCB layout and fabrication, hardware bring-up, USB and ASIO validation, calibration, performance measurements, the enclosure and the final showcase. No board has been fabricated yet, and nothing has been measured.</p>
+</div>
+  <figure>
+    <a class="img-link" href="assets/images/Figure_III_Project_Gantt_Chart.png" style="max-width:836px" title="Open full-resolution image"><img src="assets/images/Figure_III_Project_Gantt_Chart.png" alt="Project Gantt chart for the ESS audio analyzer from October 2026 to March 2027, listing nine work packages from milestone close-out to final deliverables, each task marked complete, in progress or planned, with milestones and a today marker at November 24, 2026." width="836" height="665"></a>
+    <figcaption><b>Figure 5. Project Gantt chart.</b> This is the team's work breakdown, as of November 24, 2026. Green tasks are complete, blue are in progress, and grey are planned, so it shows exactly where the conceptual work ends and the hardware work begins. Firmware (6.1) starts alongside schematic design rather than after the board is fabricated, following ESS's advice. From the ISSC-I32 Revised Design Brief, Figure III. <span class="full-note">Click the image to open it at full resolution.</span></figcaption>
+  </figure>
+
+<div class="narrow" style="max-width:760px">
+  <hr>
+  <h2 style="font-size:1.15rem;margin-top:0">References</h2>
+  <ol style="font-size:.9rem;color:var(--muted);padding-left:20px">
+    <li>Team ISSC-I32, ENGR 499 Revised Design Brief, UBC Okanagan, December 4, 2026 (internal course document). Figures 1–5 are taken directly from this report.</li>
+    <li>ESS Technology, SABRE ES9292PRO announcement. <a href="https://www.esstech.com/essnews/ess-technology-unveils-the-worlds-highest-performing-audio-codec-the-sabre-es9292pro-designed-for-uncompromising-performance-flexibility-and-precision-audio-signal-processing/">esstech.com</a></li>
+    <li>ESS Technology, ADC and DAC product pages (ES9823PRO, ES9039Q2M). <a href="https://www.esstech.com/products-overview/analog-to-digital-converters/">esstech.com</a></li>
+    <li>Audio Precision, APx555B Series Audio Analyzer. <a href="https://shop.axiometrixsolutions.com/products/original-apx555b-series-audio-analyzer">axiometrixsolutions.com</a></li>
+    <li>Audio Engineering Society, AES17-2020. <a href="https://aes.org/publications/standards-store/?id=21">aes.org</a></li>
+    <li>STMicroelectronics, X-CUBE-USB-AUDIO. <a href="https://www.st.com/en/embedded-software/x-cube-usb-audio.html">st.com</a></li>
+  </ol>
+</div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Deepak Bedi · Electrical Engineering, University of British Columbia Okanagan</p>
+    <p><a href="mailto:deebedi6@student.ubc.ca">deebedi6@student.ubc.ca</a></p>
+  </div>
+</footer>
+</body>
+</html>

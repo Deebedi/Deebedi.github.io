@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepak Bedi | About Me</title>
+<meta name="claude:search" content="About Me page of a simple three-page engineering student ePortfolio. A short personal introduction followed by education, experience, technical skills and other projects, in a light, minimal academic layout like a plain university personal website.">
+<meta name="description" content="Deepak Bedi, Electrical Engineering student (Minor in Computer Science) at UBC Okanagan.">
+<!-- Asks search engines not to index this site. It does not password-protect anything. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="name" href="index.html">Deepak Bedi</a>
+    <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">About Me</a></li><li><a href="capstone.html">Capstone Project</a></li><li><a href="reflection.html">Reflection</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow">
+
+  <!-- To add your photo: save it as assets/images/headshot.jpg, change class="intro" to class="intro has-photo",
+       and uncomment the <img> line below the introduction. The page then shows two columns: text left, photo right. -->
+  <div class="intro">
+    <div>
+      <h1>Hi, I'm Deepak.</h1>
+      <p class="sub">Electrical Engineering student at the University of British Columbia.</p>
+      <p style="margin-top:20px">I'm in my final year of Electrical Engineering at UBC Okanagan, with a Minor in Computer Science. I came to engineering by a slightly different route. Before university, I trained as an electromechanical technician, wiring industrial circuits, programming controllers and installing automated equipment.</p>
+      <p>That background still shapes how I work. I like knowing how a circuit will actually be built, wired and tested, and I tend to think about the person who has to bring a board up on the bench. Since starting university, I've worked as an automation technician on industrial sites and trained with a Canadian Armed Forces search and rescue engineering team in Comox.</p>
+      <p>After I graduate, I'd like to work in electronic hardware design or embedded systems, ideally on equipment where reliability matters, such as aerospace systems. I'm most motivated by work where I can take a design from the schematic to a board that runs.</p>
+      <p class="cap-link">Right now I'm working on my Capstone project, a low-cost audio analyzer for ESS Technology. <a href="capstone.html">Read about the project</a>.</p>
+    </div>
+    <!-- <img src="assets/images/headshot.jpg" alt="Photo of Deepak Bedi"> -->
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><b>University of British Columbia, Okanagan</b><span class="when">2022 – Expected 2027</span>
+    <span class="what">Bachelor of Applied Science in Electrical Engineering · Minor in Computer Science</span></div>
+  <div class="row"><b>Rosemount Technology Center</b><span class="when">2017 – 2018</span>
+    <span class="what">Electromechanical Technician Diploma</span></div>
+
+  <h2>Experience</h2>
+  <div class="row"><b>Airforce Engineering Officer, On-the-Job Training</b><span class="when">Oct 2025 – Jan 2026</span>
+    <span class="what">Canadian Armed Forces · Comox, BC</span>
+    <p>I supported the search and rescue engineering team with maintenance and inspection of aircraft ground-support systems for the CH-149 Cormorant and Kingfisher. I also helped coordinate maintenance workflows and technical documentation between airfield operations and engineering.</p></div>
+  <div class="row"><b>AERE Officer Cadet</b><span class="when">May 2025 – Present</span>
+    <span class="what">Canadian Armed Forces</span>
+    <p>I was selected for the Airfield Engineering Officer stream and am completing officer training that covers procurement, safety systems and facility operations.</p></div>
+  <div class="row"><b>Automation Technician</b><span class="when">Jun 2023 – Sep 2023</span>
+    <span class="what">SSI Schaefer</span>
+    <p>I configured and wired Siemens and Allen-Bradley PLC systems and control panels for conveyor, robotics and packaging lines. I also redesigned control-panel layouts in SolidWorks, which cut installation time by about 20%.</p></div>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Electronics and hardware</dt>
+    <dd>Analog signal conditioning, PCB design (KiCad, Altium), LTspice simulation, motor control, circuit troubleshooting</dd>
+    <dt>Embedded systems and programming</dt>
+    <dd>C/C++, Python, ARM Assembly, Verilog/SystemVerilog; Raspberry Pi, Arduino and STM32; GPIO, PWM and UART in the lab; I²C and SPI from coursework</dd>
+    <dt>Engineering and design tools</dt>
+    <dd>MATLAB/Simulink, SolidWorks, AutoCAD, Git, Jira, Microsoft Project</dd>
+  </dl>
+
+  <h2>Other projects and involvement</h2>
+  <p>For a course project, I designed a five-stage analog circuit that detects a heartbeat from an optical (PPG) sensor: a transimpedance amplifier, high-pass filter, comparator with hysteresis, monostable timer and LED driver. I simulated it in LTspice and built it on a two-layer PCB that I laid out in KiCad. In another project, I wrote C++ on a Raspberry Pi to drive an L298N H-bridge motor driver with PWM. I've also worked on a machine-learning steering project in MATLAB and an interrupt-driven motion sensor on Arduino.</p>
+  <p>Outside of engineering, I'm president of the Punjabi Student Association at UBC, where I manage a budget of more than $25,000 across our events. I'm also co-founder and CFO of Ichor, a menstrual equity initiative.</p>
+
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Deepak Bedi · Electrical Engineering, University of British Columbia Okanagan</p>
+    <p><a href="mailto:deebedi6@student.ubc.ca">deebedi6@student.ubc.ca</a></p>
+  </div>
+</footer>
+</body>
+</html>
